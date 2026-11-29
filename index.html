@@ -1,156 +1,939 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="referrer" content="no-referrer">
-<title>TG_@Cricinsider365</title>
-<script>(function(s){s.dataset.zone='11621694',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.1.8/dist/controls.css">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.shaka-video-container{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
-video{width:100%;height:100%;object-fit:contain;background:#000}
-video.mode-fill{object-fit:fill}
-video.mode-cover{object-fit:cover}
-.shaka-spinner-container,.shaka-spinner,.shaka-spinner-svg{display:none!important}
-.shaka-controls-container button{color:#fff!important}
-.shaka-fit-btn{background:transparent!important;border:none!important;cursor:pointer!important;padding:0 10px!important;opacity:.85;display:flex;align-items:center;justify-content:center;height:100%;transition:opacity .15s}
-.shaka-fit-btn:hover{opacity:1}
-.shaka-fit-btn svg{width:18px;height:18px;display:block}
-#loader{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
-#loader.on{opacity:1}
-.spin{width:36px;height:36px;border:3px solid rgba(255,255,255,.15);border-top-color:#38bdf8;border-radius:50%;animation:sp .75s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>
+      Cricbuzz by Cricket Army
+    </title>
+    <link rel="preconnect" href="https://otte.cache.aiv-cdn.net" />
+    <link rel="dns-prefetch" href="https://otte.cache.aiv-cdn.net" />
+    <script src="https://concurfortunes.com/94/cb/a4/94cba44db07324ce70291446a18959c8.js">
+    </script>
+    <!-- Material Icons & Inter Font -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.2.4/dist/controls.css" />
+    <style>
+      *, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 
-<div class="shaka-video-container" id="pc">
-  <video id="v" autoplay playsinline preload="metadata"></video>
-  <div id="loader"><div class="spin"></div></div>
-</div>
+:root {
+  --bg-dark: #0a0c10;
+  --surface-dark: #14161c;
+  --card-bg: #1e2129;
+  --border-light: #2f3340;
+  --text-primary: #f0f2f5;
+  --text-secondary: #9aa1b0;
+  --prime-blue: #1e88e5;
+  --live-red: #e53935;
+  --upcoming-gold: #ffb74d;
+  --completed-gray: #6c788b;
+}
 
-<script src="https://cdn.jsdelivr.net/npm/shaka-player@5.1.8/dist/shaka-player.ui.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', async () => {
-  shaka.polyfill.installAll();
-  if (!shaka.Player.isBrowserSupported()) return;
+body {
+  font-family: &#39;Inter&#39;, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
 
-  const video     = document.getElementById('v');
-  const container = document.getElementById('pc');
-  const loader    = document.getElementById('loader');
+/* Loading Overlay */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-dark);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+}
+.loading-spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid var(--prime-blue);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+#overlay p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  letter-spacing: .5px;
+  text-align: center;
+  font-weight: 500;
+}
 
-  let playing = false;
-  const showLoader = () => { if (playing) loader.classList.add('on'); };
-  const hideLoader = () => { playing = true; loader.classList.remove('on'); };
+/* Header */
+.sky-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-dark);
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 16px;
+}
 
-  video.addEventListener('waiting',    showLoader);
-  video.addEventListener('stalled',    showLoader);
-  video.addEventListener('seeking',    showLoader);
-  video.addEventListener('playing',    hideLoader);
-  video.addEventListener('canplay',    hideLoader);
-  video.addEventListener('timeupdate', () => { if (!video.paused && video.currentTime > 0) hideLoader(); });
+.sky-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.sky-logo .material-icons { color: var(--prime-blue); font-size: 28px; }
 
-  const player = new shaka.Player();
-  await player.attach(video);
+/* Search Bar */
+.search-wrapper {
+  flex: 1;
+  max-width: 460px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-wrapper .material-icons {
+  position: absolute;
+  left: 14px;
+  color: var(--text-secondary);
+  font-size: 20px;
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: #0f1117;
+  border: 1px solid var(--border-light);
+  border-radius: 30px;
+  padding: 9px 38px 9px 42px;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+.search-input:focus {
+  border-color: var(--prime-blue);
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.18);
+}
+.search-clear {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.search-clear:hover { color: #fff; }
+.search-clear .material-icons { position: static; font-size: 18px; }
 
-  const ui = new shaka.ui.Overlay(player, container, video);
-  ui.configure({
-    controlPanelElements: ['play_pause','time_and_duration','spacer','quality','fullscreen','overflow_menu'],
-    overflowMenuButtons:  ['language','captions','playback_rate','picture_in_picture'],
-    seekBarColors: { base:'rgba(209,213,219,.25)', buffered:'rgba(139,0,0,.45)', played:'#22c55e' },
-    fadeDelay: 3
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.sky-telegram {
+  background: #229ED9;
+  padding: 8px 18px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: white;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+.sky-telegram:hover {
+  background: #1d8abf;
+  transform: scale(0.97);
+}
+.sky-telegram svg {
+  width: 18px;
+  height: 18px;
+  fill: #ffffff;
+  flex-shrink: 0;
+}
+
+/* Main Container */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Category Filter Wrapper */
+.category-filter-wrapper {
+  position: relative;
+  margin-bottom: 28px;
+}
+.category-filter {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 10px 2px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-light) transparent;
+}
+.category-filter::-webkit-scrollbar {
+  height: 6px;
+}
+.category-filter::-webkit-scrollbar-track {
+  background: transparent;
+}
+.category-filter::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 10px;
+}
+
+.category-btn {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-light);
+  padding: 8px 18px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.category-btn.active {
+  background: var(--prime-blue);
+  border-color: var(--prime-blue);
+  color: white;
+}
+.category-btn .material-icons { font-size: 18px; }
+
+/* Grid Layout */
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+
+/* Channel Cards */
+.sky-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.sky-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+  border-color: var(--prime-blue);
+}
+
+.sky-card-media {
+  height: 140px;
+  background: #14161c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 16px;
+}
+.sky-card-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+
+.sky-category, .sky-language {
+  position: absolute;
+  bottom: 10px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  padding: 3px 10px;
+  border-radius: 30px;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #e0e0e0;
+  z-index: 2;
+}
+.sky-category { left: 10px; }
+.sky-language { right: 10px; }
+
+.sky-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--live-red);
+  color: white;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.sky-status.upcoming { background: var(--upcoming-gold); color: #000; }
+
+.sky-card-content {
+  padding: 16px;
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border-light);
+}
+.channel-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+.channel-time {
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.watch-button-wrapper {
+  margin-top: 4px;
+}
+.watch-btn {
+  width: 100%;
+  background: var(--prime-blue);
+  border: none;
+  padding: 10px;
+  border-radius: 40px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: white;
+  font-size: 0.9rem;
+}
+.sky-card:hover .watch-btn {
+  background: #1565c0;
+  transform: scale(1.02);
+}
+
+/* Fullscreen Player Container */
+#pc {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  z-index: 9998;
+}
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+video.mode-fill { object-fit: fill; }
+video.mode-cover { object-fit: cover; }
+
+/* Status Toast */
+#status {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 12%;
+  transform: translateY(-10px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 15px 6px 11px;
+  background: rgba(10, 12, 16, 0.92);
+  border: 1px solid var(--border-light);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .2px;
+  border-radius: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(0,0,0,.5);
+}
+#status.show { opacity: 1; transform: translateY(0); }
+.st-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+#status.ok   { color: #c0c0c0; } #status.ok   .st-dot { background: var(--prime-blue); }
+#status.live { color: #c8c8c8; } #status.live .st-dot { background: #22d3a0; animation: dot-pulse 2s ease-in-out infinite; }
+#status.warn { color: var(--upcoming-gold); } #status.warn .st-dot { background: var(--upcoming-gold); animation: dot-pulse 1s ease-in-out infinite; }
+#status.err  { color: #fca5a5; } #status.err  .st-dot { background: var(--live-red); }
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.55); }
+}
+
+.sp-btn {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 0 8px !important;
+  opacity: .75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-width: 36px;
+  transition: opacity .15s, color .15s;
+  color: #fff !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.sp-btn:hover { opacity: 1; }
+.sp-btn:active { opacity: 1; transform: scale(.9); }
+.sp-btn.active { opacity: 1; color: var(--prime-blue) !important; }
+.sp-fit-btn { padding: 0 7px !important; min-width: auto !important; }
+.fit-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  line-height: 1;
+  border: 1.5px solid rgba(255,255,255,.28);
+  color: rgba(255,255,255,.8);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.sp-fit-btn.mode-fill  .fit-pill { border-color: var(--prime-blue); color: var(--prime-blue); }
+.sp-fit-btn.mode-cover .fit-pill { border-color: #a78bfa; color: #a78bfa; }
+.shaka-controls-container button { color: #fff !important; }
+.shaka-video-container { background-color: #000 !important; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sky-header {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+  .search-wrapper {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .container {
+    padding: 16px 12px;
+  }
+  .sky-card {
+    border-radius: 14px;
+  }
+  .sky-card-media {
+    height: 110px;
+    padding: 10px;
+  }
+  .sky-card-content {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+  .channel-title {
+    font-size: 0.8rem;
+  }
+  .watch-btn {
+    padding: 7px;
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+  .watch-btn .material-icons {
+    font-size: 15px !important;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border-light);
+  margin-top: 40px;
+  color: var(--text-secondary);
+}
+    </style>
+  </head>
+  <body>
+    <div id="overlay">
+      <div class="loading-spinner">
+      </div>
+      <p id="loadMsg">
+        Loading Cricbuzz by Cricket Army…
+      </p>
+    </div>
+    <div id="status">
+    </div>
+    <div id="channel-list">
+      <header class="sky-header">
+        <a class="sky-logo" href="#" onclick="location.href=location.pathname;return false;">        <span class="material-icons">        sports_cricket
+</span>
+        <span id="headerTitle">        Cricbuzz by CineArena
+</span>
+</a>
+        <!-- Real-time Search Box -->
+        <div class="search-wrapper">
+          <span class="material-icons">          search
+</span>
+          <input type="text" id="channelSearch" class="search-input" placeholder="Search matches by name..." autocomplete="off" spellcheck="false" />
+          <button id="searchClear" class="search-clear" title="Clear">
+            <span class="material-icons">            close
+</span>
+          </button>
+        </div>
+        <div class="header-right">
+          <a class="sky-telegram" href="https://t.me/+052xVyIlae9lZTZl" id="tgLink" target="_blank">          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.05-.78 4.12-1.79 6.87-2.97 8.25-3.55 3.93-1.65 4.74-1.94 5.27-1.95.12 0 .39.03.56.17.14.12.18.28.2.45-.02.07-.02.13-.04.2z">
+            </path>
+          </svg>
+          <span>          Telegram
+</span>
+</a>
+        </div>
+      </header>
+      <main class="container">
+        <div class="category-filter-wrapper">
+          <div class="category-filter" id="category-bar">
+          </div>
+        </div>
+        <div id="ch-grid" class="grid-layout">
+        </div>
+      </main>
+      <footer>
+        <span class="material-icons" style="font-size: 1rem; vertical-align: middle;">        info
+</span>
+        <span id="footerOwner">        Owner: Asif Ansari
+</span>
+        <br />
+        <span style="opacity:0.6;">        © Cricbuzz by CineArena · Watch via Shaka Player
+</span>
+      </footer>
+    </div>
+    <div id="pc">
+      <video id="v" playsinline="" webkit-playsinline="" preload="none" x5-video-player-type="h5" x5-video-player-fullscreen="true">
+      </video>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/shaka-player@5.2.4/dist/shaka-player.ui.min.js">
+    </script>
+    <script>
+      (function(){
+&#34;use strict&#34;;
+
+var API_URL = &#34;https://raw.githubusercontent.com/srhady/willow-event/refs/heads/main/live_sports.json&#34;;
+
+var $overlay = document.getElementById(&#34;overlay&#34;);
+var $loadMsg = document.getElementById(&#34;loadMsg&#34;);
+var $status  = document.getElementById(&#34;status&#34;);
+var $list    = document.getElementById(&#34;channel-list&#34;);
+var $grid    = document.getElementById(&#34;ch-grid&#34;);
+var $catBar  = document.getElementById(&#34;category-bar&#34;);
+var $search  = document.getElementById(&#34;channelSearch&#34;);
+var $clear   = document.getElementById(&#34;searchClear&#34;);
+var $pc      = document.getElementById(&#34;pc&#34;);
+var $vid     = document.getElementById(&#34;v&#34;);
+var _stTmr   = null;
+
+var allMatches = [];
+var selectedCategory = &#34;All&#34;;
+var searchQuery = &#34;&#34;;
+
+function getTier(){
+  var mem   = navigator.deviceMemory || 4;
+  var cores = navigator.hardwareConcurrency || 4;
+  var mob   = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var conn  = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var net   = conn ? (conn.effectiveType || &#34;4g&#34;) : &#34;4g&#34;;
+  if(!mob) return &#34;high&#34;;
+  if(mem &lt;= 1.5 || cores &lt;= 2 || net === &#34;slow-2g&#34; || net === &#34;2g&#34;) return &#34;low&#34;;
+  if(mem &lt;= 3   || cores &lt;= 4) return &#34;mid&#34;;
+  return &#34;high&#34;;
+}
+
+var TIER = getTier();
+var PROF = {
+  low:  {buf:4,  reBuf:1.5, behind:10, maxH:480,  maxBw:1000000, bwEst:400000 },
+  mid:  {buf:7,  reBuf:1.5, behind:20, maxH:720,  maxBw:3000000, bwEst:1000000},
+  high: {buf:10, reBuf:1.5, behind:25, maxH:1080, maxBw:0,       bwEst:2000000}
+}[TIER];
+
+var FITS       = [&#34;contain&#34;,&#34;fill&#34;,&#34;cover&#34;];
+var FIT_LABELS = {contain:&#34;Fit&#34;, fill:&#34;Fill&#34;, cover:&#34;Zoom&#34;};
+
+function toast(msg, type, dur){
+  $status.innerHTML = &#39;&lt;span class=&#34;st-dot&#34;&gt;&lt;/span&gt;&lt;span&gt;&#39; + msg + &#39;&lt;/span&gt;&#39;;
+  $status.className = &#34;show &#34; + (type || &#34;ok&#34;);
+  if(_stTmr){ clearTimeout(_stTmr); _stTmr = null; }
+  if(dur !== 0){
+    _stTmr = setTimeout(function(){
+      $status.className = $status.className.replace(&#34;show&#34;,&#34;&#34;).trim();
+      _stTmr = null;
+    }, dur || 4000);
+  }
+}
+
+function setMsg(m)    { if($loadMsg) $loadMsg.textContent = m; }
+function hideOverlay(){ if($overlay) $overlay.style.display = &#34;none&#34;; }
+function getMatchId() { return new URLSearchParams(location.search).get(&#34;id&#34;) || &#34;&#34;; }
+
+async function loadData(){
+  var r = await fetch(API_URL, {cache:&#34;no-store&#34;});
+  if(!r.ok) throw new Error(&#34;HTTP &#34; + r.status);
+  var data = await r.json();
+  return data;
+}
+
+function renderCategories(matches){
+  var set = new Set([&#34;All&#34;, &#34;LIVE&#34;, &#34;UPCOMING&#34;]);
+  $catBar.innerHTML = &#34;&#34;;
+
+  set.forEach(function(grp){
+    var b = document.createElement(&#34;button&#34;);
+    b.className = &#34;category-btn&#34; + (grp === selectedCategory ? &#34; active&#34; : &#34;&#34;);
+    b.innerHTML = &#39;&lt;span class=&#34;material-icons&#34;&gt;&#39; + (grp === &#34;All&#34; ? &#34;sports_cricket&#34; : (grp === &#34;LIVE&#34; ? &#34;fiber_manual_record&#34; : &#34;schedule&#34;)) + &#39;&lt;/span&gt;&#39; + grp;
+    b.onclick = function(){
+      selectedCategory = grp;
+      document.querySelectorAll(&#34;.category-btn&#34;).forEach(function(el){ el.classList.remove(&#34;active&#34;); });
+      b.classList.add(&#34;active&#34;);
+      filterMatches();
+    };
+    $catBar.appendChild(b);
+  });
+}
+
+function filterMatches(){
+  var filtered = allMatches.filter(function(m){
+    var matchesCategory = (selectedCategory === &#34;All&#34;) || (m.status.toUpperCase() === selectedCategory.toUpperCase());
+    var matchesSearch   = !searchQuery || (m.title.toLowerCase().indexOf(searchQuery) !== -1);
+    return matchesCategory &amp;&amp; matchesSearch;
   });
 
-  const STREAM_URL = 'https://ottlive.dishhome.com.np/protected/BlnekZ4Bnu3lGwDQwBL2/dash/manifest.mpd';
-  const RAW_KEYS = 'e6136af0960e4fb8b535dd6b1dd307c8:7e73113b6fbcc167612a0b2e58715bd8';
-  const clearKeys = Object.fromEntries(
-    RAW_KEYS.split(',').map(pair => pair.trim().split(':'))
-  );
+  $grid.innerHTML = &#34;&#34;;
 
-  player.configure({
-    drm: { clearKeys },
-    manifest: {
-      defaultPresentationDelay: 4,
-      ignoreTextStreamFailures: true,dash: { autoCorrectDrift: true, ignoreMinBufferTime: true }
-    },
-    abr: {
-      enabled: true,
-      defaultBandwidthEstimate: 2000000,
-      bandwidthUpgradeTarget: 0.85,
-      bandwidthDowngradeTarget: 0.95,
-      restrictions: { maxHeight: 1080 }
-    }
-  });
-  player.configurationForLowLatency({
-    streaming: {
-      inaccurateManifestTolerance: 0,
-      segmentPrefetchLimit: 2,
-      updateIntervalSeconds: 0.1,
-      maxDisabledTime: 1,
-      bufferingGoal: 10,
-      rebufferingGoal: 2,
-      bufferBehind: 30,
-      safeSeekOffset: 3,
-      retryParameters: { baseDelay: 100, maxAttempts: 5, backoffFactor: 1.5, fuzzFactor: 0.5 }
-    },
-    manifest: {
-      dash: { autoCorrectDrift: true },
-      retryParameters: { baseDelay: 100 }
-    },
-    drm: {
-      retryParameters: { baseDelay: 100 }
-    }
-  });
-
-  player.getNetworkingEngine().registerRequestFilter((type, request) => {
-    request.headers['Referer']    = 'https://www.cricbuzz.com/';
-    request.headers['User-Agent'] = 'Mozilla/5.0 (Linux; Android 10; SM-G973F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36';
-  });
-
-  try { await player.load(STREAM_URL); } catch (_) {}
-
-  const MODES = ['contain','fill','cover'];
-  const ICONS = {
-    contain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="21" x2="22" y2="21"/></svg>',
-    fill:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
-    cover:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M6 7l3 3m0 0H7m2 0V8m9-1l-3 3m0 0h2m-2 0V8M6 13l3-3m0 0H7m2 0v2m9 1l-3-3m0 0h2m-2 0v2"/></svg>'
-  };
-  let modeIdx = 0;
-
-  function injectFitButton(cnt, vid) {
-    const poll = setInterval(() => {
-      const panel = cnt.querySelector('.shaka-controls-button-panel');
-      if (!panel) return;
-      clearInterval(poll);
-      const btn = document.createElement('button');
-      btn.className = 'shaka-fit-btn';
-      btn.title     = 'Toggle fit mode';
-      btn.innerHTML = ICONS.contain;
-      const anchor = panel.querySelector('.shaka-fullscreen-button');
-      if (anchor) panel.insertBefore(btn, anchor); else panel.appendChild(btn);
-      function applyMode(idx) {
-        modeIdx = idx;
-        const m = MODES[idx];
-        vid.classList.remove('mode-fill','mode-cover');
-        if (m === 'fill')  vid.classList.add('mode-fill');
-        if (m === 'cover') vid.classList.add('mode-cover');
-        btn.innerHTML = ICONS[m];
-      }
-      btn.addEventListener('click', e => { e.stopPropagation(); applyMode((modeIdx + 1) % MODES.length); });
-      ['fullscreenchange','webkitfullscreenchange'].forEach(ev => {
-        document.addEventListener(ev, () => {
-          if (!(document.fullscreenElement || document.webkitFullscreenElement)) applyMode(0);
-        });
-      });
-    }, 50);
+  if(!filtered.length){
+    $grid.innerHTML = &#39;&lt;div style=&#34;grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-secondary);&#34;&gt;&lt;span class=&#34;material-icons&#34; style=&#34;font-size: 48px; opacity: 0.5; margin-bottom: 8px;&#34;&gt;search_off&lt;/span&gt;&lt;br&gt;No matches found matching &#34;&#39; + searchQuery + &#39;&#34;&lt;/div&gt;&#39;;
+    return;
   }
 
-  injectFitButton(container, video);
-});
-</script>
-</script>
-</body>
+  var f = document.createDocumentFragment();
+  filtered.forEach(function(match){
+    var a = document.createElement(&#34;a&#34;);
+    a.className = &#34;sky-card&#34;;
+    a.href = &#34;?id=&#34; + encodeURIComponent(match.match_id);
+    var isLive = (match.status || &#34;&#34;).toUpperCase() === &#34;LIVE&#34;;
+    var fb = &#34;https://ui-avatars.com/api/?name=&#34; + encodeURIComponent(match.title) + &#34;&amp;background=1e88e5&amp;color=fff&amp;rounded=true&#34;;
+    
+    a.innerHTML = 
+      &#39;&lt;div class=&#34;sky-card-media&#34;&gt;&#39; +
+        &#39;&lt;span class=&#34;sky-status &#39; + (isLive ? &#39;&#39; : &#39;upcoming&#39;) + &#39;&#34;&gt;&#39; + (match.status || &#39;LIVE&#39;) + &#39;&lt;/span&gt;&#39; +
+        &#39;&lt;img src=&#34;&#39; + (match.cover_image || fb) + &#39;&#34; onerror=&#34;this.src=\&#39;&#39; + fb + &#39;\&#39;&#34; alt=&#34;&#34;&gt;&#39; +
+        &#39;&lt;div class=&#34;sky-category&#34;&gt;&lt;span class=&#34;material-icons&#34; style=&#34;font-size:13px;&#34;&gt;sports_cricket&lt;/span&gt;&lt;span&gt;Cricket&lt;/span&gt;&lt;/div&gt;&#39; +
+        &#39;&lt;div class=&#34;sky-language&#34;&gt;&lt;span class=&#34;material-icons&#34; style=&#34;font-size:13px;&#34;&gt;schedule&lt;/span&gt;&lt;span&gt;&#39; + (match.time || &#39;&#39;) + &#39;&lt;/span&gt;&lt;/div&gt;&#39; +
+      &#39;&lt;/div&gt;&#39; +
+      &#39;&lt;div class=&#34;sky-card-content&#34;&gt;&#39; +
+        &#39;&lt;div class=&#34;channel-title&#34; title=&#34;&#39; + match.title + &#39;&#34;&gt;&#39; + match.title + &#39;&lt;/div&gt;&#39; +
+        &#39;&lt;div class=&#34;channel-time&#34;&gt;&#39; + (match.synopsis || &#39;&#39;) + &#39;&lt;/div&gt;&#39; +
+        &#39;&lt;div class=&#34;watch-button-wrapper&#34;&gt;&#39; +
+          &#39;&lt;button class=&#34;watch-btn&#34; type=&#34;button&#34;&gt;&lt;span class=&#34;material-icons&#34; style=&#34;font-size:18px;&#34;&gt;play_arrow&lt;/span&gt; &#39; + (isLive ? &#39;Watch Live&#39; : &#39;View Info&#39;) + &#39;&lt;/button&gt;&#39; +
+        &#39;&lt;/div&gt;&#39; +
+      &#39;&lt;/div&gt;&#39;;
+      
+    f.appendChild(a);
+  });
+  $grid.appendChild(f);
+}
+
+function setupSearch(){
+  if(!$search || !$clear) return;
+  $search.addEventListener(&#34;input&#34;, function(e){
+    searchQuery = (e.target.value || &#34;&#34;).trim().toLowerCase();
+    $clear.style.display = searchQuery ? &#34;flex&#34; : &#34;none&#34;;
+    filterMatches();
+  });
+
+  $clear.addEventListener(&#34;click&#34;, function(){
+    $search.value = &#34;&#34;;
+    searchQuery = &#34;&#34;;
+    $clear.style.display = &#34;none&#34;;
+    $search.focus();
+    filterMatches();
+  });
+}
+
+function renderList(data){
+  allMatches = data.Matches || [];
+  hideOverlay();
+  renderCategories(allMatches);
+  setupSearch();
+  filterMatches();
+  $list.style.display = &#34;block&#34;;
+}
+
+function errMsg(msg){
+  setMsg(msg);
+  $overlay.style.display = &#34;flex&#34;;
+  toast(msg, &#34;err&#34;, 0);
+}
+
+function ratioLabel(w, h){
+  if(!w || !h) return &#34;—&#34;;
+  function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+  var g = gcd(w, h) || 1, rw = w/g, rh = h/g;
+  var named = {&#34;16:9&#34;:16/9, &#34;4:3&#34;:4/3, &#34;21:9&#34;:21/9, &#34;1:1&#34;:1};
+  var real = w/h, best = null, bestD = 0.02;
+  Object.keys(named).forEach(function(k){
+    var d = Math.abs(named[k] - real);
+    if(d &lt; bestD){ bestD = d; best = k; }
+  });
+  if(best) return best;
+  if(rw &lt;= 40 &amp;&amp; rh &lt;= 40) return rw + &#34;:&#34; + rh;
+  return real.toFixed(2) + &#34;:1&#34;;
+}
+
+function injectControls(container, vid){
+  var panel = container.querySelector(&#34;.shaka-controls-button-panel&#34;);
+  if(!panel) return false;
+
+  var anchor = panel.querySelector(&#34;.shaka-fullscreen-button&#34;);
+  var fitIdx = 0;
+  var fitBtn = document.createElement(&#34;button&#34;);
+  fitBtn.className = &#34;sp-btn sp-fit-btn&#34;;
+  fitBtn.title = &#34;Video Fit: &#34; + FIT_LABELS.contain;
+  fitBtn.innerHTML = &#39;&lt;span class=&#34;fit-pill&#34;&gt;—&lt;/span&gt;&#39;;
+
+  if(anchor) panel.insertBefore(fitBtn, anchor);
+  else panel.appendChild(fitBtn);
+
+  var currentRatio = &#34;—&#34;;
+  function applyFit(i){
+    fitIdx = i;
+    var m = FITS[i];
+    vid.classList.remove(&#34;mode-fill&#34;,&#34;mode-cover&#34;);
+    if(m === &#34;fill&#34;)  vid.classList.add(&#34;mode-fill&#34;);
+    if(m === &#34;cover&#34;) vid.classList.add(&#34;mode-cover&#34;);
+    fitBtn.className = &#34;sp-btn sp-fit-btn&#34; + (m !== &#34;contain&#34; ? &#34; mode-&#34; + m : &#34;&#34;);
+    var pill = fitBtn.querySelector(&#34;.fit-pill&#34;);
+    if(pill) pill.textContent = (m === &#34;contain&#34;) ? currentRatio : FIT_LABELS[m];
+  }
+
+  fitBtn.addEventListener(&#34;click&#34;, function(e){
+    e.stopPropagation();
+    applyFit((fitIdx + 1) % FITS.length);
+  });
+
+  function updateRatio(){
+    var pill = fitBtn.querySelector(&#34;.fit-pill&#34;);
+    if(!pill) return;
+    if(vid.videoWidth &gt; 0){
+      currentRatio = ratioLabel(vid.videoWidth, vid.videoHeight);
+      if(FITS[fitIdx] === &#34;contain&#34;) pill.textContent = currentRatio;
+    }
+  }
+
+  vid.addEventListener(&#34;loadedmetadata&#34;, updateRatio);
+  vid.addEventListener(&#34;resize&#34;, updateRatio);
+  return true;
+}
+
+async function startPlayer(match){
+  var streamUrl = &#34;&#34;;
+  if(match.stream_url_alpha){
+    streamUrl = match.stream_url_alpha[&#34;Akamai Server&#34;] || Object.values(match.stream_url_alpha)[0];
+  }
+  if(!streamUrl &amp;&amp; match.stream_url_bravo){
+    streamUrl = match.stream_url_bravo[&#34;Akamai Server&#34;] || Object.values(match.stream_url_bravo)[0];
+  }
+
+  if(!streamUrl){
+    errMsg(&#34;No stream available for this match yet.&#34;);
+    return;
+  }
+
+  $pc.style.display = &#34;flex&#34;;
+  shaka.polyfill.installAll();
+  if(!shaka.Player.isBrowserSupported()){ errMsg(&#34;Browser Not Supported.&#34;); return; }
+
+  var player = new shaka.Player();
+  await player.attach($vid);
+
+  new shaka.ui.Overlay(player, $pc, $vid).configure({
+    controlPanelElements:[
+      &#34;play_pause&#34;,&#34;mute&#34;,&#34;volume&#34;,
+      &#34;time_and_duration&#34;,&#34;spacer&#34;,
+      &#34;quality&#34;,&#34;picture_in_picture&#34;,&#34;fullscreen&#34;
+    ],
+    seekBarColors:{ base:&#34;#828282&#34;, buffered:&#34;#ffc336&#34;, played:&#34;#1e88e5&#34; }
+  });
+
+  var _injectCount = 0;
+  (function tryInject(){
+    if(injectControls($pc, $vid)) return;
+    if(++_injectCount &lt; 5) setTimeout(tryInject, 150);
+  })();
+
+  var drmKeyInfo = match.drm_key || &#34;&#34;;
+  var keyId = &#34;&#34;, key = &#34;&#34;;
+  if(drmKeyInfo.indexOf(&#34;:&#34;) !== -1){
+    var parts = drmKeyInfo.split(&#34;:&#34;);
+    keyId = (parts[0] || &#34;&#34;).trim().toLowerCase();
+    key   = (parts[1] || &#34;&#34;).trim().toLowerCase();
+  }
+
+  function buildCfg(){
+    var drmMap = {};
+    if(keyId &amp;&amp; key &amp;&amp; keyId.length === 32 &amp;&amp; key.length === 32){
+      drmMap[keyId] = key;
+    }
+    return {
+      drm: { clearKeys: drmMap },
+      manifest: {
+        defaultPresentationDelay: 4,
+        ignoreDrmInfo: false,
+        retryParameters: { maxAttempts: 5, baseDelay: 500, backoffFactor: 2, timeout: 30000 }
+      },
+      streaming: {
+        lowLatencyMode: false,
+        bufferingGoal: PROF.buf,
+        rebufferingGoal: PROF.reBuf,
+        bufferBehind: PROF.behind,
+        safeSeekOffset: 4,
+        stallEnabled: true,
+        stallThreshold: 1,
+        retryParameters: { maxAttempts: 5, baseDelay: 500, backoffFactor: 2, timeout: 30000 }
+      },
+      abr: {
+        enabled: true,
+        defaultBandwidthEstimate: PROF.bwEst,
+        switchInterval: 4,
+        restrictions: { maxHeight: PROF.maxH }
+      }
+    };
+  }
+
+  player.configure(buildCfg());
+
+  function unmuteOnce(){ 
+    $vid.muted = false; 
+  }
+  $pc.addEventListener(&#34;pointerdown&#34;, unmuteOnce, {capture:true,once:true});
+  $pc.addEventListener(&#34;click&#34;, unmuteOnce, {capture:true,once:true});
+
+  player.addEventListener(&#34;error&#34;, function(ev){
+    var err = ev.detail;
+    console.error(&#34;Shaka Error:&#34;, err);
+    if(err &amp;&amp; err.category === 6){
+      toast(&#34;DRM Decryption Failed: Key Mismatch or Expired&#34;, &#34;err&#34;, 8000);
+    } else {
+      toast(&#34;Playback Error (&#34; + (err ? err.code : 0) + &#34;)&#34;, &#34;err&#34;, 4000);
+    }
+  });
+
+  try{
+    setMsg(&#34;Loading &#34; + match.title + &#34;…&#34;);
+    toast(&#34;Decrypting &amp; Connecting…&#34;,&#34;warn&#34;,0);
+
+    var mime = &#34;application/dash+xml&#34;;
+    await player.load(streamUrl, null, mime);
+    hideOverlay();
+    
+    $vid.muted = false;
+    $vid.play().catch(function(){
+      $vid.muted = true;
+      $vid.play();
+      toast(&#34;Muted Autoplay: Tap Screen To Unmute&#34;,&#34;warn&#34;,5000);
+    });
+    toast(&#34;Live&#34;,&#34;live&#34;,3000);
+  }catch(e){
+    hideOverlay();
+    toast(&#34;Failed to load match stream.&#34;,&#34;err&#34;,6000);
+  }
+}
+
+async function main(){
+  var id = getMatchId(), data;
+  try{
+    setMsg(&#34;Fetching Cricbuzz by Cricket Army Info…&#34;);
+    data = await loadData();
+  }catch(e){
+    errMsg(&#34;Connection Error. Please Check Your Internet.&#34;);
+    return;
+  }
+
+  if(!id){ 
+    renderList(data); 
+    return; 
+  }
+
+  var matches = data.Matches || [];
+  var match = matches.find(function(m){ return m.match_id === id; });
+  if(!match){ 
+    errMsg(&#34;Match Not Found.&#34;); 
+    return; 
+  }
+
+  document.title = match.title + &#34; · Cricbuzz by Cricket Army&#34;;
+  await startPlayer(match);
+}
+
+document.addEventListener(&#34;DOMContentLoaded&#34;, main);
+})();
+    </script>
+  </body>
 </html>
