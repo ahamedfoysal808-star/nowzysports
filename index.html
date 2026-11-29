@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SportzLive — Live Sports & TV</title>
+  <title>NowzyPlay — Live Sports & TV</title>
 
-  <!-- Shaka Player: plays both .m3u8 (HLS) and .mpd (DASH + ClearKey DRM) -->
+  <!-- Shaka Player: supports both .m3u8 (HLS) & .mpd (DASH + ClearKey DRM) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.11.2/shaka-player.ui.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.11.2/controls.min.css" />
 
@@ -94,8 +94,7 @@
     .brand-title {
       font-size: 22px;
       font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      letter-spacing: 0.5px;
       color: #ffffff;
       text-shadow: 0 2px 0 #10161b, 0 0 8px rgba(0, 0, 0, 0.25);
       user-select: none;
@@ -107,9 +106,11 @@
     .brand-title span {
       background: #10161b;
       color: var(--cyan-top);
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 5px;
       font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
       text-shadow: none;
     }
 
@@ -187,7 +188,7 @@
       padding: 4px 12px 0;
     }
 
-    /* ================= INLINE VIDEO PLAYER ================= */
+    /* ================= INLINE VIDEO PLAYER & SERVER BAR ================= */
     .player-card {
       display: none;
       margin-bottom: 14px;
@@ -275,6 +276,92 @@
       width: 100%;
       height: 100%;
       background: #000000;
+    }
+
+    /* ================= NOWZYPLUS SERVER SWITCHER UNDER PLAYER ================= */
+    .server-dock {
+      background: #141a1f;
+      border-top: 1px solid #27313a;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .server-dock-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cfd8e0;
+      flex-shrink: 0;
+    }
+
+    .server-dock-header i {
+      color: var(--cyan-accent);
+    }
+
+    .server-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .server-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .srv-btn {
+      background: #1e262d;
+      border: 1.5px solid #38444f;
+      color: #dce4ec;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .srv-btn:hover {
+      border-color: var(--cyan-accent);
+    }
+
+    .srv-btn.active {
+      background: linear-gradient(135deg, rgba(75, 224, 240, 0.22) 0%, rgba(54, 197, 214, 0.14) 100%);
+      border-color: var(--cyan-accent);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(56, 210, 227, 0.2);
+    }
+
+    .srv-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5b6975;
+    }
+
+    .srv-btn.active .srv-dot {
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    .srv-fmt {
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #9fb0be;
     }
 
     .player-alert {
@@ -494,10 +581,6 @@
       color: var(--cyan-accent);
     }
 
-    .date-text {
-      color: #e6edf3;
-    }
-
     .type-tag {
       font-size: 9.5px;
       padding: 1px 5px;
@@ -505,6 +588,15 @@
       background: rgba(255, 255, 255, 0.08);
       color: #9fb0be;
       border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .srv-count-badge {
+      font-size: 9.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(56, 210, 227, 0.15);
+      color: var(--cyan-accent);
+      border: 1px solid rgba(56, 210, 227, 0.35);
     }
 
     /* VS Match Layout */
@@ -623,7 +715,7 @@
       <button class="header-btn" id="syncBtn" title="Refresh Playlist Now">
         <i class="fa-solid fa-bars"></i>
       </button>
-      <div class="brand-title">SPORTZ<span>LIVE</span></div>
+      <div class="brand-title">Nowzy<span>Play</span></div>
     </div>
 
     <div class="header-right">
@@ -651,7 +743,7 @@
   <div class="ticker-container">
     <div class="ticker-bar">
       <div class="ticker-marquee" id="tickerLabel">
-        Loading live playlist from GitHub • Auto-updates every 3 minutes • Supports both .m3u8 (HLS) and .mpd (DASH / ClearKey DRM) streams.
+        NowzyPlay Live • Auto-syncs every 3 minutes from GitHub • Supports Fancode, Willow, Jio Hotstar, SonyLIV & Sun NXT (.m3u8 & .mpd ClearKey DRM).
       </div>
     </div>
   </div>
@@ -659,7 +751,7 @@
   <!-- MAIN BODY (NO FOOTER NAVIGATION BAR) -->
   <main class="wrapper">
 
-    <!-- INLINE SHAKA PLAYER -->
+    <!-- INLINE SHAKA PLAYER + NOWZYPLUS SERVER SWITCHER -->
     <section class="player-card" id="playerCard">
       <div class="player-top">
         <div class="player-info">
@@ -674,6 +766,15 @@
 
       <div class="video-stage" data-shaka-player-container>
         <video id="videoEl" autoplay playsinline data-shaka-player></video>
+      </div>
+
+      <!-- NOWZYPLUS MATCH FEED SERVER SWITCHER UNDER PLAYER -->
+      <div class="server-dock" id="serverDock">
+        <div class="server-dock-header">
+          <i class="fa-solid fa-server"></i>
+          <span>NowzyPlus Servers:</span>
+        </div>
+        <div class="server-pills" id="serverPills"></div>
       </div>
 
       <div class="player-alert" id="playerAlert"></div>
@@ -716,13 +817,17 @@
     const GITHUB_SOURCE_URL = "https://raw.githubusercontent.com/sportlive18/All-Playlist/refs/heads/main/Combined.m3u";
     const AUTO_SYNC_INTERVAL_MS = 3 * 60 * 1000; // Auto-sync every 3 minutes
 
-    let streamsList = [];
+    // Dedicated Cloudflare Worker CORS & Header Proxy
+    const CORS_PROXY_URL = "https://proxyapi.ahamedfoysal808.workers.dev/";
+
+    let groupedFeeds = [];
     let activeCategory = "All";
     let activeFilter = "all";
     let searchText = "";
     let favoritesOnly = false;
-    let playingStreamId = null;
-    let favoriteIds = new Set(JSON.parse(localStorage.getItem("sportz_live_favs") || "[]"));
+    let playingGroupId = null;
+    let playingServerIdx = 0;
+    let favoriteIds = new Set(JSON.parse(localStorage.getItem("nowzyplay_favs") || "[]"));
 
     let player = null;
     let uiOverlay = null;
@@ -753,7 +858,7 @@
 
       player.addEventListener("error", (ev) => {
         const detail = ev.detail;
-        showAlert(`Stream playback error (${detail.code}): ${detail.message || "Stream offline or restricted by upstream server."}`);
+        showAlert(`Server ${playingServerIdx + 1} error (${detail.code}): Try switching to another NowzyPlus server below.`);
       });
     }
 
@@ -770,19 +875,19 @@
     }
 
     // =========================================================================
-    // 2. PARSE GITHUB M3U / JSON PLAYLIST (.M3U8 + .MPD + CLEARKEY)
+    // 2. PARSE ALL TAGS IN COMBINED.M3U (#EXTHTTP, #KODIPROP, #EXTVLCOPT, |HEADERS)
     // =========================================================================
     function parseSourceData(rawText) {
       const clean = rawText.trim();
+      let rawEntries = [];
 
-      // Support JSON format automatically if the GitHub file outputs JSON
       if (clean.startsWith("{") || clean.startsWith("[")) {
         try {
           const parsed = JSON.parse(clean);
           const list = Array.isArray(parsed) ? parsed : (parsed.channels || parsed.response || parsed.data || []);
-          return list
+          rawEntries = list
             .map((entry, i) => normalizeStreamItem({
-              id: `json_${i}`,
+              rawId: `json_${i}`,
               title: entry.name || entry.title || `Stream ${i + 1}`,
               group: entry.group || entry.category || "Live TV",
               logo: entry.logo || entry.tvg_logo || "",
@@ -792,68 +897,127 @@
             }))
             .filter(item => item.url);
         } catch (_) {}
-      }
+      } else {
+        const lines = clean.split(/\r?\n/);
+        let meta = { title: "", group: "", logo: "", clearKey: null, headers: {} };
 
-      // Extended M3U parser (#EXTINF, #KODIPROP ClearKey, #EXTVLCOPT headers)
-      const lines = clean.split(/\r?\n/);
-      const results = [];
-      let meta = { title: "", group: "", logo: "", clearKey: null, headers: {} };
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
 
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line) continue;
+          if (line.startsWith("#EXTINF:")) {
+            const logoMatch = line.match(/tvg-logo=["']([^"']*)["']/i);
+            const groupMatch = line.match(/group-title=["']([^"']*)["']/i);
+            const commaPos = line.lastIndexOf(",");
 
-        if (line.startsWith("#EXTINF:")) {
-          const logoMatch = line.match(/tvg-logo=["']([^"']*)["']/i);
-          const groupMatch = line.match(/group-title=["']([^"']*)["']/i);
-          const commaPos = line.lastIndexOf(",");
+            meta.logo = logoMatch ? logoMatch[1].trim() : "";
+            meta.group = groupMatch ? groupMatch[1].trim() : "";
+            meta.title = commaPos !== -1 ? line.slice(commaPos + 1).trim() : "Live Channel";
+          } else if (line.startsWith("#KODIPROP:inputstream.adaptive.license_key=")) {
+            const rawKey = line.split("=").slice(1).join("=").trim();
+            meta.clearKey = extractClearKey(rawKey);
+          } else if (line.startsWith("#KODIPROP:inputstream.adaptive.stream_headers=")) {
+            const headerParams = new URLSearchParams(line.split("=").slice(1).join("=").trim());
+            for (const [k, v] of headerParams.entries()) {
+              meta.headers[k] = v;
+            }
+          } else if (line.startsWith("#EXTVLCOPT:http-user-agent=")) {
+            meta.headers["User-Agent"] = line.split("=").slice(1).join("=").trim();
+          } else if (line.startsWith("#EXTVLCOPT:http-referrer=")) {
+            meta.headers["Referer"] = line.split("=").slice(1).join("=").trim();
+          } else if (line.startsWith("#EXTVLCOPT:http-cookie=")) {
+            meta.headers["Cookie"] = line.split("=").slice(1).join("=").trim();
+          } else if (line.startsWith("#EXTVLCOPT:http-extra-headers=")) {
+            const extra = line.split("=").slice(1).join("=").trim();
+            const colonIdx = extra.indexOf(":");
+            if (colonIdx !== -1) {
+              meta.headers[extra.slice(0, colonIdx).trim()] = extra.slice(colonIdx + 1).trim();
+            }
+          } else if (line.startsWith("#EXTHTTP:")) {
+            try {
+              const jsonHeaders = JSON.parse(line.slice("#EXTHTTP:".length).trim());
+              Object.assign(meta.headers, jsonHeaders);
+            } catch (_) {}
+          } else if (!line.startsWith("#")) {
+            let streamUrl = line;
+            if (line.includes("|")) {
+              const [base, query] = line.split("|");
+              streamUrl = base.trim();
+              const params = new URLSearchParams(query);
+              for (const [k, v] of params.entries()) {
+                meta.headers[k] = v;
+              }
+            }
 
-          meta.logo = logoMatch ? logoMatch[1].trim() : "";
-          meta.group = groupMatch ? groupMatch[1].trim() : "";
-          meta.title = commaPos !== -1 ? line.slice(commaPos + 1).trim() : "Live Channel";
-        } else if (line.startsWith("#KODIPROP:inputstream.adaptive.license_key=")) {
-          const rawKey = line.split("=").slice(1).join("=").trim();
-          meta.clearKey = extractClearKey(rawKey);
-        } else if (line.startsWith("#EXTVLCOPT:http-user-agent=")) {
-          meta.headers["User-Agent"] = line.split("=").slice(1).join("=").trim();
-        } else if (line.startsWith("#EXTVLCOPT:http-referrer=")) {
-          meta.headers["Referer"] = line.split("=").slice(1).join("=").trim();
-        } else if (!line.startsWith("#")) {
-          let streamUrl = line;
-          if (line.includes("|")) {
-            const [base, query] = line.split("|");
-            streamUrl = base.trim();
-            const params = new URLSearchParams(query);
-            if (params.get("Referer")) meta.headers["Referer"] = params.get("Referer");
-            if (params.get("Origin")) meta.headers["Origin"] = params.get("Origin");
-            if (params.get("User-Agent")) meta.headers["User-Agent"] = params.get("User-Agent");
+            rawEntries.push(normalizeStreamItem({
+              rawId: `m3u_${rawEntries.length}`,
+              title: meta.title || `Channel ${rawEntries.length + 1}`,
+              group: meta.group,
+              logo: meta.logo,
+              url: streamUrl,
+              clearKey: meta.clearKey,
+              headers: meta.headers
+            }));
+
+            meta = { title: "", group: "", logo: "", clearKey: null, headers: {} };
           }
-
-          results.push(normalizeStreamItem({
-            id: `m3u_${results.length}_${streamUrl.slice(-10)}`,
-            title: meta.title || `Channel ${results.length + 1}`,
-            group: meta.group,
-            logo: meta.logo,
-            url: streamUrl,
-            clearKey: meta.clearKey,
-            headers: meta.headers
-          }));
-
-          meta = { title: "", group: "", logo: "", clearKey: null, headers: {} };
         }
       }
 
-      return results;
+      return groupStreamsByMatch(rawEntries);
+    }
+
+    function groupStreamsByMatch(entries) {
+      const map = new Map();
+
+      entries.forEach((item) => {
+        const cleanBaseTitle = item.title
+          .replace(/@virat10/gi, "")
+          .replace(/[\(\[\{]\s*(?:server|srv|link|backup|hd|fhd|sd|4k|hindi|english|eng|tam|tel)?\s*\d*\s*[\)\]\}]/gi, "")
+          .replace(/\s*[-|]\s*(?:server|srv|link|backup)\s*\d*\s*$/i, "")
+          .trim();
+
+        const key = cleanBaseTitle.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+        const serverTagMatch = item.title.match(/[\(\[\{]([^\)\]\}]+)[\)\]\}]/);
+        const serverLabel = serverTagMatch ? serverTagMatch[1].trim() : null;
+
+        if (!map.has(key)) {
+          map.set(key, {
+            id: `feed_${key}`,
+            title: cleanBaseTitle || item.title,
+            league: item.league,
+            sport: item.sport,
+            group: item.group,
+            logo: item.logo,
+            isMatch: item.isMatch,
+            teamA: item.teamA,
+            teamB: item.teamB,
+            timeStr: item.timeStr,
+            servers: []
+          });
+        }
+
+        const feed = map.get(key);
+        if (!feed.logo && item.logo) feed.logo = item.logo;
+
+        feed.servers.push({
+          label: serverLabel || `Server ${feed.servers.length + 1}`,
+          url: item.url,
+          format: item.format,
+          clearKey: item.clearKey,
+          headers: item.headers
+        });
+      });
+
+      return Array.from(map.values());
     }
 
     function extractClearKey(raw) {
       if (!raw) return null;
-      // Format 1: keyIdHex:keyHex
       if (raw.includes(":") && !raw.startsWith("{")) {
         const [kid, key] = raw.split(":").map(s => s.trim());
         if (kid && key) return { [kid]: key };
       }
-      // Format 2: JWK JSON {"keys":[{"kty":"oct","k":"...","kid":"..."}]}
       try {
         const obj = JSON.parse(raw);
         if (Array.isArray(obj.keys)) {
@@ -881,39 +1045,39 @@
 
     function classifySport(title, group) {
       const combined = `${title} ${group}`.toLowerCase();
-      if (/cricket|ipl|bpl|psl|t20|odi|test|willow|star sports|ptv sports|t sports|ten cricket|astro cricket/.test(combined)) {
+      if (/cricket|ipl|bpl|psl|t20|odi|test|willow|star sports|ptv sports|t sports|ten cricket|astro cricket|england vs|australia vs/.test(combined)) {
         return "Cricket";
       }
-      if (/football|soccer|uefa|fifa|premier league|la liga|serie a|bundesliga|champions|bein|sky sports|tnt sports|dazn|super sport/.test(combined)) {
+      if (/football|soccer|uefa|fifa|premier league|epl|la liga|serie a|bundesliga|champions|bein|sky sports|tnt sports|dazn|super sport/.test(combined)) {
         return "Football";
       }
       if (/boxing|ufc|mma|wwe|fight|wrestling|ppv/.test(combined)) {
         return "Boxing";
       }
-      if (/f1|formula|motogp|nascar|motorsport|racing|rally/.test(combined)) {
+      if (/f1|formula|motogp|nascar|motorsport|racing|race day|rally/.test(combined)) {
         return "Motorsport";
       }
-      return group || "Live TV";
+      return "Live TV";
     }
 
     function normalizeStreamItem(raw) {
+      const cleanTitle = raw.title.replace(/@virat10/gi, "").trim();
       const isMpd = /\.mpd(\?|$)/i.test(raw.url) || Boolean(raw.clearKey);
-      const sport = classifySport(raw.title, raw.group);
+      const sport = classifySport(cleanTitle, raw.group);
 
-      // Parse "Team A vs Team B" if present
-      const vsSplit = raw.title.match(/^(.+?)\s+(?:vs\.?|v\/s)\s+(.+)$/i);
+      const vsSplit = cleanTitle.match(/^(.+?)\s+(?:vs\.?|v\/s)\s+(.+)$/i);
       let isMatch = false;
       let teamA = "";
       let teamB = "";
-      let league = raw.group || sport;
+      let league = (raw.group || sport).replace(/\|\s*Sportlink/i, "").trim();
 
       if (vsSplit) {
         isMatch = true;
         const left = vsSplit[1].trim();
-        if (left.includes(":")) {
-          const [lg, t1] = left.split(":");
-          league = lg.trim();
-          teamA = t1.trim();
+        if (left.includes(" - ")) {
+          const parts = left.split(" - ");
+          teamA = parts.pop().trim();
+          league = parts.join(" - ").trim();
         } else if (left.includes("|")) {
           const [lg, t1] = left.split("|");
           league = lg.trim();
@@ -927,14 +1091,14 @@
       const now = new Date();
       return {
         ...raw,
+        title: cleanTitle,
         format: isMpd ? "MPD" : "M3U8",
         sport,
         isMatch,
         league,
         teamA,
         teamB,
-        timeStr: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        dateStr: now.toLocaleDateString("en-GB")
+        timeStr: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       };
     }
 
@@ -949,7 +1113,7 @@
         const res = await fetch(`${GITHUB_SOURCE_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
-        streamsList = parseSourceData(text);
+        groupedFeeds = parseSourceData(text);
 
         updateCounts();
         renderCategoryIcons();
@@ -957,9 +1121,9 @@
 
         const updatedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         document.getElementById("tickerLabel").textContent =
-          `Auto-synced ${streamsList.length} streams from GitHub at ${updatedAt} • Supports both .m3u8 (HLS) & .mpd (DASH / ClearKey DRM) • Tap any card to watch.`;
+          `NowzyPlay synced ${groupedFeeds.length} live feeds at ${updatedAt} • Auto-updates with GitHub • Switch NowzyPlus servers under the player anytime.`;
       } catch (err) {
-        if (!streamsList.length) {
+        if (!groupedFeeds.length) {
           document.getElementById("cardsGrid").innerHTML = `
             <div class="empty-state">
               <i class="fa-solid fa-triangle-exclamation fa-2x" style="color:#ff5c5c;margin-bottom:10px;"></i>
@@ -978,17 +1142,13 @@
     function renderCategoryIcons() {
       const row = document.getElementById("categoryRow");
       const categoryCounts = {
-        All: streamsList.length,
-        Cricket: streamsList.filter(s => s.sport === "Cricket").length,
-        Football: streamsList.filter(s => s.sport === "Football").length,
-        Boxing: streamsList.filter(s => s.sport === "Boxing").length,
-        Motorsport: streamsList.filter(s => s.sport === "Motorsport").length
+        All: groupedFeeds.length,
+        Cricket: groupedFeeds.filter(s => s.sport === "Cricket").length,
+        Football: groupedFeeds.filter(s => s.sport === "Football").length,
+        Boxing: groupedFeeds.filter(s => s.sport === "Boxing").length,
+        Motorsport: groupedFeeds.filter(s => s.sport === "Motorsport").length,
+        "Live TV": groupedFeeds.filter(s => s.sport === "Live TV").length
       };
-
-      const otherCount = streamsList.filter(
-        s => !["Cricket", "Football", "Boxing", "Motorsport"].includes(s.sport)
-      ).length;
-      if (otherCount > 0) categoryCounts["Live TV"] = otherCount;
 
       const icons = {
         All: "fa-layer-group",
@@ -1022,17 +1182,17 @@
     }
 
     function updateCounts() {
-      document.getElementById("cntAll").textContent = streamsList.length;
-      document.getElementById("cntLive").textContent = streamsList.length;
-      document.getElementById("cntMpd").textContent = streamsList.filter(s => s.format === "MPD").length;
-      document.getElementById("cntM3u8").textContent = streamsList.filter(s => s.format === "M3U8").length;
+      document.getElementById("cntAll").textContent = groupedFeeds.length;
+      document.getElementById("cntLive").textContent = groupedFeeds.length;
+      document.getElementById("cntMpd").textContent = groupedFeeds.filter(f => f.servers.some(s => s.format === "MPD")).length;
+      document.getElementById("cntM3u8").textContent = groupedFeeds.filter(f => f.servers.some(s => s.format === "M3U8")).length;
     }
 
     // =========================================================================
     // 5. RENDER MATCH & CHANNEL CARDS
     // =========================================================================
     function getMonogram(label) {
-      return (label || "TV")
+      return (label || "NP")
         .split(/\s+/)
         .slice(0, 2)
         .map(w => w[0] || "")
@@ -1050,22 +1210,18 @@
     function renderMatchCards() {
       const grid = document.getElementById("cardsGrid");
 
-      const visible = streamsList.filter(item => {
-        if (favoritesOnly && !favoriteIds.has(item.id)) return false;
+      const visible = groupedFeeds.filter(feed => {
+        if (favoritesOnly && !favoriteIds.has(feed.id)) return false;
 
-        if (activeCategory !== "All") {
-          if (activeCategory === "Live TV") {
-            if (["Cricket", "Football", "Boxing", "Motorsport"].includes(item.sport)) return false;
-          } else if (item.sport !== activeCategory) {
-            return false;
-          }
+        if (activeCategory !== "All" && feed.sport !== activeCategory) {
+          return false;
         }
 
-        if (activeFilter === "mpd" && item.format !== "MPD") return false;
-        if (activeFilter === "m3u8" && item.format !== "M3U8") return false;
+        if (activeFilter === "mpd" && !feed.servers.some(s => s.format === "MPD")) return false;
+        if (activeFilter === "m3u8" && !feed.servers.some(s => s.format === "M3U8")) return false;
 
         if (searchText) {
-          const searchable = `${item.title} ${item.league} ${item.sport} ${item.group}`.toLowerCase();
+          const searchable = `${feed.title} ${feed.league} ${feed.sport} ${feed.group}`.toLowerCase();
           if (!searchable.includes(searchText)) return false;
         }
 
@@ -1077,41 +1233,43 @@
         return;
       }
 
-      grid.innerHTML = visible.map(item => {
-        const isFav = favoriteIds.has(item.id);
-        const isCurrent = playingStreamId === item.id;
+      grid.innerHTML = visible.map(feed => {
+        const isFav = favoriteIds.has(feed.id);
+        const isCurrent = playingGroupId === feed.id;
+        const primaryFormat = feed.servers[0]?.format || "M3U8";
+        const serverCount = feed.servers.length;
 
         const headerHtml = `
           <div class="card-top">
             <div class="league-box">
-              ${item.logo ? `<img class="league-badge-img" src="${item.logo}" onerror="this.style.display='none'">` : ""}
-              <span class="league-text">${escapeHtml(item.league)}</span>
+              ${feed.logo ? `<img class="league-badge-img" src="${feed.logo}" onerror="this.style.display='none'">` : ""}
+              <span class="league-text">${escapeHtml(feed.league)}</span>
             </div>
             <div class="meta-right">
-              <span class="type-tag">${item.format}</span>
-              <span class="sport-label">${escapeHtml(item.sport)}</span>
-              <span class="time-text">${item.timeStr}</span>
-              <span class="date-text">${item.dateStr}</span>
-              <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${item.id}" title="Favorite">
+              ${serverCount > 1 ? `<span class="srv-count-badge">${serverCount} Servers</span>` : ""}
+              <span class="type-tag">${primaryFormat}</span>
+              <span class="sport-label">${escapeHtml(feed.sport)}</span>
+              <span class="time-text">${feed.timeStr}</span>
+              <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${feed.id}" title="Favorite">
                 <i class="fa-solid fa-star"></i>
               </button>
             </div>
           </div>
         `;
 
-        if (item.isMatch) {
+        if (feed.isMatch) {
           return `
-            <article class="match-card ${isCurrent ? "active-stream" : ""}" data-stream-id="${item.id}">
+            <article class="match-card ${isCurrent ? "active-stream" : ""}" data-feed-id="${feed.id}">
               ${headerHtml}
               <div class="vs-layout">
                 <div class="team-col">
-                  ${buildCrestHtml(item.logo, item.teamA)}
-                  <div class="team-title">${escapeHtml(item.teamA)}</div>
+                  ${buildCrestHtml(feed.logo, feed.teamA)}
+                  <div class="team-title">${escapeHtml(feed.teamA)}</div>
                 </div>
                 <div class="vs-center">VS</div>
                 <div class="team-col away">
-                  <div class="team-title">${escapeHtml(item.teamB)}</div>
-                  ${buildCrestHtml("", item.teamB)}
+                  <div class="team-title">${escapeHtml(feed.teamB)}</div>
+                  ${buildCrestHtml("", feed.teamB)}
                 </div>
               </div>
             </article>
@@ -1119,12 +1277,12 @@
         }
 
         return `
-          <article class="match-card ${isCurrent ? "active-stream" : ""}" data-stream-id="${item.id}">
+          <article class="match-card ${isCurrent ? "active-stream" : ""}" data-feed-id="${feed.id}">
             ${headerHtml}
             <div class="channel-layout">
               <div class="channel-left">
-                ${buildCrestHtml(item.logo, item.title)}
-                <div class="team-title">${escapeHtml(item.title)}</div>
+                ${buildCrestHtml(feed.logo, feed.title)}
+                <div class="team-title">${escapeHtml(feed.title)}</div>
               </div>
               <div class="play-chip"><i class="fa-solid fa-play"></i> Watch</div>
             </div>
@@ -1135,8 +1293,8 @@
       grid.querySelectorAll(".match-card").forEach(card => {
         card.addEventListener("click", (e) => {
           if (e.target.closest(".fav-btn")) return;
-          const stream = streamsList.find(s => s.id === card.dataset.streamId);
-          if (stream) startPlayback(stream);
+          const feed = groupedFeeds.find(f => f.id === card.dataset.feedId);
+          if (feed) openFeed(feed, 0);
         });
       });
 
@@ -1146,41 +1304,83 @@
           const id = btn.dataset.fav;
           if (favoriteIds.has(id)) favoriteIds.delete(id);
           else favoriteIds.add(id);
-          localStorage.setItem("sportz_live_favs", JSON.stringify([...favoriteIds]));
+          localStorage.setItem("nowzyplay_favs", JSON.stringify([...favoriteIds]));
           renderMatchCards();
         });
       });
     }
 
     // =========================================================================
-    // 6. PLAY .M3U8 OR .MPD STREAM
+    // 6. PLAY FEED & ROUTE COOKIE/REFERER HEADERS THROUGH CLOUDFLARE PROXY
     // =========================================================================
-    async function startPlayback(stream) {
+    function renderServerBar(feed, activeIdx) {
+      const pillsWrap = document.getElementById("serverPills");
+      pillsWrap.innerHTML = feed.servers.map((srv, idx) => `
+        <button class="srv-btn ${idx === activeIdx ? "active" : ""}" data-srv-idx="${idx}">
+          <span class="srv-dot"></span>
+          <span>${escapeHtml(srv.label)}</span>
+          <span class="srv-fmt">${srv.clearKey ? "DRM" : srv.format}</span>
+        </button>
+      `).join("");
+
+      pillsWrap.querySelectorAll(".srv-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.srvIdx);
+          openFeed(feed, idx, false);
+        });
+      });
+    }
+
+    async function openFeed(feed, serverIndex = 0, shouldScroll = true) {
       if (!player) await setupPlayer();
 
-      playingStreamId = stream.id;
+      const srv = feed.servers[serverIndex] || feed.servers[0];
+      if (!srv) return;
+
+      playingGroupId = feed.id;
+      playingServerIdx = serverIndex;
       renderMatchCards();
+      renderServerBar(feed, serverIndex);
 
       const card = document.getElementById("playerCard");
       card.classList.add("active");
-      document.getElementById("playerTitle").textContent = stream.title;
+      document.getElementById("playerTitle").textContent = feed.title;
       document.getElementById("playerFormatTag").textContent =
-        stream.clearKey ? "MPD • DRM" : stream.format;
+        srv.clearKey ? "MPD • DRM" : srv.format;
       hideAlert();
 
-      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (shouldScroll) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
 
-      // Apply ClearKey DRM if defined on .mpd link
       player.configure({
         drm: {
-          clearKeys: stream.clearKey || {}
+          clearKeys: srv.clearKey || {}
         }
       });
 
+      const networkingEngine = player.getNetworkingEngine();
+      networkingEngine.clearAllRequestFilters();
+
+      const hasCustomHeaders = srv.headers && Object.keys(srv.headers).length > 0;
+      let playbackUri = srv.url;
+
+      if (hasCustomHeaders && CORS_PROXY_URL) {
+        const encodedHeaders = btoa(JSON.stringify(srv.headers));
+        playbackUri = `${CORS_PROXY_URL}?u=${encodeURIComponent(srv.url)}&h=${encodeURIComponent(encodedHeaders)}`;
+
+        networkingEngine.registerRequestFilter((type, request) => {
+          request.uris = request.uris.map((u) => {
+            if (u.startsWith(CORS_PROXY_URL)) return u;
+            return `${CORS_PROXY_URL}?u=${encodeURIComponent(u)}&h=${encodeURIComponent(encodedHeaders)}`;
+          });
+        });
+      }
+
       try {
-        await player.load(stream.url);
+        await player.load(playbackUri);
       } catch (err) {
-        showAlert(`Failed to play stream (${err.code || "Stream Offline / Restricted"}).`);
+        showAlert(`Failed to load ${srv.label} (${err.code || "Geo/Token Expired"}). Try another NowzyPlus server below.`);
       }
     }
 
@@ -1234,7 +1434,7 @@
 
     document.getElementById("closePlayerBtn").addEventListener("click", async () => {
       document.getElementById("playerCard").classList.remove("active");
-      playingStreamId = null;
+      playingGroupId = null;
       renderMatchCards();
       if (player) await player.unload();
     });
